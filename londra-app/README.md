@@ -3,7 +3,7 @@
 Site cu programul excursiei, editabil de pe telefon. Toți cei cu linkul văd aceeași versiune.
 
 ## Ce poți face
-- **Program pe zile**: adaugi, editezi, ștergi (cu „Anulează”), muți sus/jos, tragi cu degetul pentru ordine, sortezi după oră, muți o activitate în altă zi.
+- **Program pe zile, ca într-o aplicație**: tragi cu degetul de mânerul din stânga cardului și ordinea se salvează singură; atingi cardul și se deschide fereastra de editare; butonul roșu „Adaugă activitate” deschide una nouă. Ștergere cu „Anulează”, sortare după oră, mutare în altă zi.
 - **Pentru fiecare activitate**: oră, detalii, cine merge (gol = toți), loc pe hartă, rezervare/bilet, link, schiță, „seara”.
 - **Locuri noi**: lipești linkul din Google Maps (inclusiv cele scurte, maps.app.goo.gl) sau scrii „lat, lng”.
 - **Harta zilei**: hartă reală, cu opririle numerotate, traseul și distanța dintre ele, plus link „Traseu” în Google Maps.
@@ -45,6 +45,9 @@ Site cu programul excursiei, editabil de pe telefon. Toți cei cu linkul văd ac
 - Ceilalți văd modificările când deschid sau reîmprospătează pagina (sau din Editare → „Reîncarcă programul”).
 - Datele se salvează în repo, pe ramura `data` (fișierul `data.json`), ca să nu se repornească aplicația la fiecare salvare. Ai și istoric complet acolo (fiecare modificare e un commit).
 - Dacă aplicația „doarme” după mult timp fără vizite, apasă butonul de trezire. Durează cam 30 de secunde.
+
+## Actualizare (când primești o versiune nouă)
+Pe GitHub, în repo: **Add file → Upload files** → urci fișierele noi (`app.py`, `timeline.py`, `icons.py`, `requirements.txt`) peste cele vechi → **Commit changes**. Streamlit repornește singur aplicația în 1–2 minute. Programul vostru nu se pierde: el stă pe ramura `data`.
 
 ## Rulare locală (opțional)
 ```

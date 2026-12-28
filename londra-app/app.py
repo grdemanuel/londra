@@ -19,6 +19,7 @@ import requests
 import streamlit as st
 
 from icons import ICON_NAMES, svg
+from timeline import timeline
 
 try:
     import folium
@@ -26,10 +27,6 @@ try:
 except Exception:  # hartă opțională
     folium = None
 
-try:
-    from streamlit_sortables import sort_items
-except Exception:  # drag & drop opțional
-    sort_items = None
 
 HERE = Path(__file__).parent
 SEED = HERE / "data.json"
@@ -43,7 +40,7 @@ st.set_page_config(page_title="Program Londra", page_icon=":material/map:", layo
 st.markdown(
     """
 <style>
-.block-container{padding-top:3.2rem;max-width:860px}
+.block-container{padding-top:1rem;padding-bottom:4rem;max-width:860px}
 .hero{background:#cf2a2e;color:#fff;border-radius:16px;padding:20px 20px 14px;margin-bottom:12px}
 .hero h1{color:#fff;font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0;padding:0;font-weight:800}
 .hero p{margin:6px 0 12px;opacity:.92}
@@ -60,6 +57,12 @@ st.markdown(
 .chip.b{background:#fff1d6;color:#7a4b00}
 .chip.p{background:#f3e8ff;color:#5b21b6}
 .it.eve .t::after{content:" ●";color:#cf2a2e}
+header[data-testid="stHeader"]{display:none}
+.dayh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 0 2px}
+.dayh .dt{font-size:clamp(24px,5.5vw,32px);font-weight:800;line-height:1.1;color:#15171c}
+.dayh span{color:#8a909c;font-size:14px;white-space:nowrap}
+.note{background:#f6f7f9;border-radius:12px;padding:10px 14px;margin:8px 0 12px;color:#3d424d}
+.sec{font-weight:800;font-size:20px;margin:22px 0 8px}
 .next{background:#0f6f7c;color:#fff;border-radius:12px;padding:10px 14px;margin:6px 0 12px}
 .next b{color:#fff}
 .legs a{color:#0f6f7c;font-weight:600}
@@ -259,36 +262,31 @@ def edit_allowed():
     return not pw or ss.get("pw_ok", False)
 
 
-top_l, top_r = st.columns([3, 1])
-with top_r:
-    with st.popover("Editare", icon=":material/edit:", width="stretch"):
+with st.container(horizontal=True, horizontal_alignment="right", vertical_alignment="center"):
+    if edit_allowed():
+        ss.edit_on = st.toggle("Editez", value=ss.get("edit_on", True), key="edit_toggle")
+    if st.button("", icon=":material/refresh:", help="Reîncarcă programul (vezi modificările celorlalți)", type="tertiary"):
+        reload()
+        st.rerun()
+    with st.popover("Cont" if edit_allowed() else "Editare", icon=":material/lock_open:" if edit_allowed() else ":material/lock:"):
         if not secret("EDIT_PASSWORD"):
             st.caption("Nu e setată parolă (EDIT_PASSWORD), oricine cu linkul poate modifica.")
-            ss.pw_ok = True
         elif ss.get("pw_ok"):
-            st.success("Ești în modul editare.")
+            st.success("Ești conectat pentru editare.")
             if st.button("Ieși din editare", width="stretch"):
                 ss.pw_ok = False
                 st.rerun()
         else:
-            pw = st.text_input("Parola", type="password", key="pw_in")
-            if st.button("Intră", type="primary", width="stretch"):
-                ss.pw_ok = pw == secret("EDIT_PASSWORD")
-                if not ss.pw_ok:
+            with st.form("login"):
+                pw = st.text_input("Parola de editare", type="password", key="pw_in")
+                if st.form_submit_button("Intră", type="primary", width="stretch"):
+                    ss.pw_ok = pw == secret("EDIT_PASSWORD")
+                    if ss.pw_ok:
+                        st.rerun()
                     st.error("Parolă greșită.")
-                else:
-                    st.rerun()
-        st.divider()
-        if st.button("Reîncarcă programul", icon=":material/refresh:", width="stretch"):
-            reload()
-            st.rerun()
         st.caption(f"Încărcat la {ss.get('loaded_at', '?')} · stocare: {'GitHub' if ss.backend == 'github' else 'locală'}")
 
 EDIT = edit_allowed() and ss.get("edit_on", True)
-with top_l:
-    if edit_allowed():
-        ss.edit_on = st.toggle("Mod editare", value=ss.get("edit_on", True))
-        EDIT = ss.edit_on
 
 if ss.backend == "local" and EDIT:
     st.warning("Salvare locală: pe Streamlit Cloud, modificările se pot pierde la repornire. Pune secretele GitHub (vezi README).", icon=":material/warning:")
@@ -325,34 +323,35 @@ def place_options():
 
 
 def item_form(prefix, item, day_id):
-    """Formular comun pentru adăugare / editare. Returnează dict sau None."""
+    """Formular pentru adăugare / editare (în dialog). Returnează dict sau None."""
     pl = place_options()
     keys = ["", *pl.keys(), "__new"]
-    labels = {"": "Fără loc pe hartă", "__new": "Loc nou (link Google Maps sau coordonate)", **pl}
-    with st.form(f"{prefix}_form", clear_on_submit=item is None):
-        c1, c2 = st.columns([1, 2])
-        time = c1.text_input("Ora", value=item.get("time", "") if item else "", placeholder="ex. 10:00 sau 15–17")
-        title = c2.text_input("Activitate", value=item.get("title", "") if item else "")
-        desc = st.text_area("Detalii", value=item.get("desc", "") if item else "", height=80)
-        who = st.multiselect("Cine merge (gol = toți)", D["members"],
-                             default=[w for w in (item.get("who", []) if item else []) if w in D["members"]])
-        cur = (item or {}).get("place") or ""
-        place = st.selectbox("Loc", keys, index=keys.index(cur) if cur in keys else 0, format_func=lambda k: labels[k])
-        n1, n2 = st.columns(2)
-        new_name = n1.text_input("Nume loc nou", placeholder="ex. Tower Bridge")
-        new_link = n2.text_input("Link Google Maps sau „lat, lng”", placeholder="https://maps.app.goo.gl/…")
-        c3, c4 = st.columns(2)
-        icons = list(ICON_NAMES.keys())
-        icon = c3.selectbox("Schiță", icons, index=icons.index(item.get("icon", "pin")) if item and item.get("icon") in icons else 0,
-                            format_func=lambda k: ICON_NAMES[k])
-        evening = c4.checkbox("Seara", value=bool(item and item.get("evening")))
-        c5, c6 = st.columns(2)
-        booking = c5.text_input("Rezervare / bilet", value=item.get("booking", "") if item else "", placeholder="cod, ora intrării…")
-        link = c6.text_input("Link util", value=item.get("link", "") if item else "", placeholder="https://…")
+    labels = {"": "Fără loc pe hartă", "__new": "+ Loc nou (link Google Maps)", **pl}
+    g = (item or {}).get
+    k = lambda name: f"{prefix}_{name}"  # noqa: E731
+    c1, c2 = st.columns([1, 2])
+    time = c1.text_input("Ora", value=g("time", ""), placeholder="10:00", key=k("time"))
+    title = c2.text_input("Activitate", value=g("title", ""), placeholder="ex. Tower Bridge", key=k("title"))
+    desc = st.text_area("Detalii", value=g("desc", ""), height=80, key=k("desc"))
+    who = st.pills("Cine merge (nimic ales = toți)", D["members"], selection_mode="multi",
+                   default=[w for w in g("who", []) if w in D["members"]], key=k("who"))
+    cur = g("place") or ""
+    place = st.selectbox("Loc pe hartă", keys, index=keys.index(cur) if cur in keys else 0, format_func=lambda x: labels[x], key=k("place"))
+    new_name = new_link = ""
+    if place == "__new":
+        new_name = st.text_input("Nume loc", placeholder="ex. Tower Bridge", key=k("pname"))
+        new_link = st.text_input("Link Google Maps", placeholder="Google Maps → Distribuie → Copiază linkul", key=k("plink"),
+                                 help="Merge și un link scurt maps.app.goo.gl sau coordonate „51.505, -0.075”.")
+    icons = list(ICON_NAMES.keys())
+    icon = st.selectbox("Schiță", icons, index=icons.index(g("icon")) if g("icon") in icons else 0,
+                        format_func=lambda x: ICON_NAMES[x], key=k("icon"))
+    with st.expander("Mai multe: rezervare, link, zi", expanded=bool(item and (item.get("booking") or item.get("link")))):
+        booking = st.text_input("Rezervare / bilet", value=g("booking", ""), placeholder="cod, ora intrării…", key=k("book"))
+        link = st.text_input("Link util", value=g("link", ""), placeholder="https://…", key=k("link"))
+        evening = st.toggle("Activitate de seară", value=bool(g("evening")), key=k("eve"))
         days = [d["id"] for d in D["days"]]
-        move_to = st.selectbox("Ziua", days, index=days.index(day_id), format_func=lambda k: day_by_id(k)["label"])
-        ok = st.form_submit_button("Salvează" if item else "Adaugă", type="primary", width="stretch")
-    if not ok:
+        move_to = st.selectbox("Ziua", days, index=days.index(day_id), format_func=lambda x: day_by_id(x)["label"], key=k("day"))
+    if not st.button("Salvează" if item else "Adaugă", type="primary", width="stretch", key=k("ok")):
         return None
     if not title.strip():
         st.error("Scrie numele activității.")
@@ -360,34 +359,25 @@ def item_form(prefix, item, day_id):
     if place == "__new":
         co = parse_coords(new_link)
         if not new_name.strip() or not co:
-            st.error("Pentru loc nou: scrie numele și un link Google Maps cu coordonate (sau „lat, lng”).")
+            st.error("Pentru loc nou scrie numele și lipește linkul din Google Maps.")
             return None
         pid = new_id("p")
         D["places"][pid] = {"name": new_name.strip(), "lat": co[0], "lon": co[1]}
         place = pid
     return {"id": item["id"] if item else new_id(), "time": time.strip(), "title": title.strip(), "desc": desc.strip(),
-            "who": who, "place": place or None, "icon": icon, "evening": evening, "booking": booking.strip(),
+            "who": who or [], "place": place or None, "icon": icon, "evening": evening, "booking": booking.strip(),
             "link": link.strip(), "_day": move_to}
 
 
-def render_item(i, n=None):
+def card_data(i, n=None):
     p = D["places"].get(i.get("place") or "")
-    chips = ""
-    if i.get("who"):
-        chips += "".join(f'<span class="chip">{esc(w)}</span>' for w in i["who"])
-    if i.get("booking"):
-        chips += f'<span class="chip b">Rezervare: {esc(i["booking"])}</span>'
-    if p:
-        num = f"{n}. " if n else ""
-        chips += f'<a class="chip p" href="{esc(gmaps_pt(p))}" target="_blank">{num}{esc(p["name"])}</a>'
-    if i.get("link", "").startswith("https://"):
-        chips += f'<a class="chip p" href="{esc(i["link"])}" target="_blank">Link</a>'
-    st.markdown(
-        f"""<div class="it {'eve' if i.get('evening') else ''}"><div class="t">{esc(i.get('time')) or '&nbsp;'}</div>
-<div><div class="h">{esc(i['title'])}</div>{f'<div class="d">{esc(i["desc"])}</div>' if i.get('desc') else ''}<div>{chips}</div></div>
-<div class="ic">{svg(i.get('icon', 'pin'))}</div></div>""",
-        unsafe_allow_html=True,
-    )
+    return {
+        "id": i["id"], "time": i.get("time", ""), "title": i.get("title", ""), "desc": i.get("desc", ""),
+        "who": i.get("who", []), "booking": i.get("booking", ""), "evening": bool(i.get("evening")),
+        "link": i["link"] if str(i.get("link", "")).startswith("https://") else "",
+        "place": {"name": p["name"], "url": gmaps_pt(p), "num": n} if p else None,
+        "icon": svg(i.get("icon", "pin")),
+    }
 
 
 def apply_item(day, idx, res):
@@ -423,7 +413,7 @@ def day_map(day):
     if folium:
         lats = [p["lat"] for _, p in uniq]
         lons = [p["lon"] for _, p in uniq]
-        m = folium.Map(location=[sum(lats) / len(lats), sum(lons) / len(lons)], zoom_start=13, control_scale=True, tiles="CartoDB positron")
+        m = folium.Map(location=[sum(lats) / len(lats), sum(lons) / len(lons)], zoom_start=13, control_scale=True, tiles="OpenStreetMap")
         if len(uniq) > 1:
             m.fit_bounds([[min(lats), min(lons)], [max(lats), max(lons)]], padding=(30, 30))
         line = [[p["lat"], p["lon"]] for _, p in seq]
@@ -454,25 +444,55 @@ def day_map(day):
     return nums
 
 
+@st.dialog("Activitate nouă")
+def add_dialog(day_id):
+    res = item_form(f"add_{day_id}", None, day_id)
+    if res:
+        for key_ in [x for x in ss.keys() if str(x).startswith(f"add_{day_id}_")]:
+            del ss[key_]
+        apply_item(day_by_id(day_id), None, res)
+        save(f"Adăugat: {res['title']}")
+
+
+@st.dialog("Editează activitatea")
+def edit_dialog(day_id, item_id):
+    day = day_by_id(day_id)
+    idx = next((k for k, i in enumerate(day["items"]) if i["id"] == item_id), None)
+    if idx is None:
+        st.info("Activitatea nu mai există (poate a șters-o altcineva).")
+        return
+    item = day["items"][idx]
+    res = item_form(f"ed_{item_id}", item, day_id)
+    if res:
+        apply_item(day, idx, res)
+        save(f"Editat: {res['title']}")
+    st.divider()
+    with st.container(horizontal=True, vertical_alignment="center"):
+        sure = st.toggle("Vreau să șterg", key=f"sure_{item_id}")
+        if st.button("Șterge", icon=":material/delete:", key=f"del_{item_id}", disabled=not sure, type="primary"):
+            ss.undo = (day_id, idx, copy.deepcopy(item))
+            day["items"].pop(idx)
+            save(f"Șters: {item['title']}")
+
+
 with tab_prog:
     labels = {d["id"]: d["label"] for d in D["days"]}
     default_day = (today or D["days"][0])["id"]
+    if ss.get("day") not in labels:
+        ss.day = default_day
     sel = st.segmented_control("Ziua", list(labels.keys()), format_func=lambda k: labels[k],
-                               default=ss.get("day", default_day), key="day_pick", label_visibility="collapsed")
-    ss.day = sel or ss.get("day", default_day)
+                               default=ss.day, key="day_pick", label_visibility="collapsed", width="stretch")
+    ss.day = sel or ss.day
     day = day_by_id(ss.day)
 
-    st.subheader(datetime.strptime(day["date"], "%Y-%m-%d").strftime("%d.%m.%Y") + " · " + day["label"])
-    if EDIT:
-        with st.expander("Notița zilei", icon=":material/sticky_note_2:"):
-            note = st.text_area("Notiță", value=day.get("note", ""), label_visibility="collapsed", key=f"note_{day['id']}")
-            if st.button("Salvează notița", key=f"savenote_{day['id']}"):
-                day["note"] = note
-                save(f"Notiță {day['label']}")
+    d_title = datetime.strptime(day["date"], "%Y-%m-%d")
+    wd = ["luni", "marți", "miercuri", "joi", "vineri", "sâmbătă", "duminică"][d_title.weekday()]
+    luni = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"]
+    st.markdown(f'<div class="dayh"><div class="dt">{wd.capitalize()}, {d_title.day} {luni[d_title.month - 1]}</div>'
+                f'<span>{len(day["items"])} activități</span></div>', unsafe_allow_html=True)
     if day.get("note"):
-        st.caption(day["note"])
+        st.markdown(f'<div class="note">{esc(day["note"])}</div>', unsafe_allow_html=True)
 
-    # numerele locurilor (ca pe hartă)
     base = T.get("base")
     nums, n = {}, 0
     for it_ in day["items"]:
@@ -481,62 +501,35 @@ with tab_prog:
             n += 1
             nums[pid] = n
 
-    if not day["items"]:
-        st.info("Nimic în program încă pentru ziua asta.")
-
-    for idx, item in enumerate(day["items"]):
-        render_item(item, nums.get(item.get("place")))
-        if EDIT:
-            with st.popover("Modifică", icon=":material/edit:", type="tertiary", key=f"pop_{item['id']}"):
-                with st.container(horizontal=True):
-                    if st.button("Sus", icon=":material/arrow_upward:", key=f"up_{item['id']}", disabled=idx == 0):
-                        day["items"][idx - 1], day["items"][idx] = day["items"][idx], day["items"][idx - 1]
-                        save(f"Reordonare {day['label']}")
-                    if st.button("Jos", icon=":material/arrow_downward:", key=f"dn_{item['id']}", disabled=idx == len(day["items"]) - 1):
-                        day["items"][idx + 1], day["items"][idx] = day["items"][idx], day["items"][idx + 1]
-                        save(f"Reordonare {day['label']}")
-                res = item_form(f"ed_{item['id']}", item, day["id"])
-                if res:
-                    apply_item(day, idx, res)
-                    save(f"Editat: {res['title']}")
-                st.divider()
-                with st.container(horizontal=True, vertical_alignment="center"):
-                    sure = st.checkbox("Confirm", key=f"sure_{item['id']}")
-                    if st.button("Șterge activitatea", icon=":material/delete:", key=f"del_{item['id']}", disabled=not sure):
-                        ss.undo = (day["id"], idx, copy.deepcopy(item))
-                        day["items"].pop(idx)
-                        save(f"Șters: {item['title']}")
-
-    if EDIT and ss.get("undo"):
-        did, uidx, uitem = ss.undo
-        if st.button(f"Anulează ștergerea „{uitem['title']}”", icon=":material/undo:"):
-            day_by_id(did)["items"].insert(uidx, uitem)
-            ss.undo = None
-            save(f"Restaurat: {uitem['title']}")
+    order, edit_id = timeline([card_data(i, nums.get(i.get("place"))) for i in day["items"]], EDIT, key=f"tl_{day['id']}",
+                              empty="Nimic în program încă pentru ziua asta.")
+    if EDIT and order:
+        byid = {i["id"]: i for i in day["items"]}
+        if set(order) == set(byid):
+            day["items"] = [byid[k] for k in order]
+            save(f"Ordine nouă {day['label']}")
+    if EDIT and edit_id:
+        edit_dialog(day["id"], edit_id)
 
     if EDIT:
-        with st.expander("Adaugă activitate", icon=":material/add:", expanded=not day["items"]):
-            res = item_form(f"add_{day['id']}", None, day["id"])
-            if res:
-                apply_item(day, None, res)
-                save(f"Adăugat: {res['title']}")
-        if len(day["items"]) > 1:
-            with st.expander("Reordonează prin tragere", icon=":material/drag_indicator:"):
-                if sort_items:
-                    labels_ = [f"{k + 1}. {(i['time'] + ' · ') if i['time'] else ''}{i['title']}" for k, i in enumerate(day["items"])]
-                    new = sort_items(labels_, key=f"sort_{day['id']}_{len(labels_)}")
-                    if new != labels_:
-                        order = [labels_.index(x) for x in new]
-                        if st.button("Salvează ordinea", type="primary"):
-                            day["items"] = [day["items"][k] for k in order]
-                            save(f"Ordine nouă {day['label']}")
-                else:
-                    st.caption("Tragerea nu e disponibilă, folosește săgețile.")
-                if st.button("Sortează după oră", icon=":material/schedule:"):
-                    day["items"].sort(key=lambda i: (start_minutes(i["time"]) is None, start_minutes(i["time"]) or 0))
-                    save(f"Sortat după oră {day['label']}")
+        if st.button("Adaugă activitate", icon=":material/add:", type="primary", width="stretch", key=f"addbtn_{day['id']}"):
+            add_dialog(day["id"])
+        with st.container(horizontal=True):
+            if ss.get("undo") and st.button(f"Anulează ștergerea „{ss.undo[2]['title']}”", icon=":material/undo:", type="tertiary"):
+                did, uidx, uitem = ss.undo
+                day_by_id(did)["items"].insert(uidx, uitem)
+                ss.undo = None
+                save(f"Restaurat: {uitem['title']}")
+            if len(day["items"]) > 1 and st.button("Sortează după oră", icon=":material/schedule:", type="tertiary"):
+                day["items"].sort(key=lambda i: (start_minutes(i["time"]) is None, start_minutes(i["time"]) or 0))
+                save(f"Sortat după oră {day['label']}")
+            with st.popover("Notița zilei", icon=":material/sticky_note_2:", type="tertiary"):
+                note = st.text_area("Notiță", value=day.get("note", ""), label_visibility="collapsed", key=f"note_{day['id']}")
+                if st.button("Salvează notița", key=f"savenote_{day['id']}", type="primary"):
+                    day["note"] = note
+                    save(f"Notiță {day['label']}")
 
-    st.markdown("#### Harta zilei")
+    st.markdown('<div class="sec">Harta zilei</div>', unsafe_allow_html=True)
     day_map(day)
 
 
