@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "trip": {
+    "title": "Londra, 29 dec – 2 ian",
+    "subtitle": "Programul nostru, zi cu zi.",
+    "arrival": "Mar 29 · 7:00 · Luton",
+    "stay": "43 Brick Lane",
+    "departure": "Sâm 2 · 20:30 · Luton",
+    "base": "caz"
+  },
+  "members": [
+    "Emi",
+    "Costin",
+    "Diana",
+    "Andra"
+  ],
+  "places": {
+    "caz": {
+      "name": "Cazare, 43 Brick Lane",
+      "lat": 51.5189,
+      "lon": -0.0717
+    },
+    "luton": {
+      "name": "Aeroportul Luton",
+      "lat": 51.8747,
+      "lon": -0.3683
+    },
+    "chi": {
+      "name": "Chinatown",
+      "lat": 51.5114,
+      "lon": -0.1317
+    },
+    "ww": {
+      "name": "Winter Wonderland (Hyde Park)",
+      "lat": 51.5076,
+      "lon": -0.1588
+    },
+    "nmm": {
+      "name": "National Maritime Museum",
+      "lat": 51.481,
+      "lon": -0.0054
+    },
+    "qh": {
+      "name": "Queen's House",
+      "lat": 51.4811,
+      "lon": -0.0037
+    },
+    "gp": {
+      "name": "Greenwich Park (deal)",
+      "lat": 51.4775,
+      "lon": -0.0015
+    },
+    "ft": {
+      "name": "Greenwich Foot Tunnel",
+      "lat": 51.4836,
+      "lon": -0.0097
+    },
+    "cw": {
+      "name": "Canary Wharf",
+      "lat": 51.5055,
+      "lon": -0.0235
+    },
+    "sky": {
+      "name": "Sky Garden",
+      "lat": 51.5112,
+      "lon": -0.0835
+    },
+    "buck": {
+      "name": "Buckingham Palace",
+      "lat": 51.5014,
+      "lon": -0.1419
+    },
+    "sjp": {
+      "name": "St James's Park",
+      "lat": 51.5025,
+      "lon": -0.134
+    },
+    "traf": {
+      "name": "Trafalgar Square",
+      "lat": 51.508,
+      "lon": -0.1281
+    },
+    "bb": {
+      "name": "Big Ben",
+      "lat": 51.5007,
+      "lon": -0.1246
+    },
+    "fw": {
+      "name": "Artificii (London Eye)",
+      "lat": 51.5033,
+      "lon": -0.1196
+    },
+    "cg": {
+      "name": "Covent Garden",
+      "lat": 51.5117,
+      "lon": -0.124
+    },
+    "bm": {
+      "name": "British Museum",
+      "lat": 51.5194,
+      "lon": -0.127
+    },
+    "regent": {
+      "name": "Regent Street / Soho",
+      "lat": 51.5128,
+      "lon": -0.1397
+    },
+    "nh": {
+      "name": "Notting Hill (case colorate)",
+      "lat": 51.5131,
+      "lon": -0.2036
+    },
+    "pb": {
+      "name": "Portobello Road",
+      "lat": 51.5155,
+      "lon": -0.2058
+    }
+  },
+  "days": [
+    {
+      "id": "d29",
+      "date": "2026-12-29",
+      "label": "Marți 29",
+      "note": "Chinatown de două ori: ziua în vizită, seara scurt pentru felinare.",
+      "status": "set",
+      "items": [
+        {
+          "id": "a1",
+          "time": "7:00",
+          "title": "Aterizăm pe Luton",
+          "desc": "",
+          "place": null,
+          "icon": "plane",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a2",
+          "time": "~10:00",
+          "title": "Ajungem în Londra",
+          "desc": "Inclusiv transportul, poate și mai devreme. Lăsăm bagajele în lockere (ideal lângă Chinatown).",
+          "place": null,
+          "icon": "train",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a3",
+          "time": "",
+          "title": "Chinatown",
+          "desc": "Vizită ziua, ne plimbăm prin zonă.",
+          "place": "chi",
+          "icon": "gate",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a4",
+          "time": "14:00",
+          "title": "Luăm bagajele",
+          "desc": "Și pornim spre cazare.",
+          "place": null,
+          "icon": "bag",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a5",
+          "time": "15:00",
+          "title": "Check-in, 43 Brick Lane",
+          "desc": "Stăm puțin la cazare.",
+          "place": "caz",
+          "icon": "house",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a6",
+          "time": "17:30",
+          "title": "Chinatown seara, la felinare",
+          "desc": "Plimbare scurtă, sub 45 de minute. Plecăm de la cazare pe la 17:00.",
+          "place": "chi",
+          "icon": "lantern",
+          "who": [],
+          "evening": true,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a7",
+          "time": "19–20",
+          "title": "Winter Wonderland",
+          "desc": "Intrare între 19 și 20. Din Chinatown: Piccadilly line, Leicester Square → Hyde Park Corner.",
+          "place": "ww",
+          "icon": "wheel",
+          "who": [],
+          "evening": true,
+          "booking": "Intrare 19:00–20:00",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "id": "d30",
+      "date": "2026-12-30",
+      "label": "Miercuri 30",
+      "note": "Ziua liberă pe grupuri: fetele fac ce vor, băieții ce vor.",
+      "status": "set",
+      "items": [
+        {
+          "id": "a8",
+          "time": "10:00",
+          "title": "National Maritime Museum",
+          "desc": "Royal Museums Greenwich, 1h30–2h maximum. Gratuit.",
+          "place": "nmm",
+          "icon": "museum",
+          "who": [
+            "Emi",
+            "Costin"
+          ],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a9",
+          "time": "~12:00",
+          "title": "Queen's House",
+          "desc": "Gratuit, lipită de muzeu. Tulip Stairs și sala-cub. ~20–30 min.",
+          "place": "qh",
+          "icon": "villa",
+          "who": [
+            "Emi",
+            "Costin"
+          ],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a10",
+          "time": "~12:30",
+          "title": "Greenwich Park",
+          "desc": "Urcăm dealul pentru panorama spre Canary Wharf și City.",
+          "place": "gp",
+          "icon": "park",
+          "who": [
+            "Emi",
+            "Costin"
+          ],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a11",
+          "time": "~14:30",
+          "title": "Greenwich Foot Tunnel",
+          "desc": "Tunel pietonal pe sub Tamisa, ~370 m. Ieșim în Island Gardens.",
+          "place": "ft",
+          "icon": "dome",
+          "who": [
+            "Emi",
+            "Costin"
+          ],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a12",
+          "time": "15:00–17:00",
+          "title": "Canary Wharf",
+          "desc": "Apusul pe la 16:00, apoi turnurile luminate. De la Island Gardens, DLR ~5 min. Crossrail Place Roof Garden.",
+          "place": "cw",
+          "icon": "towers",
+          "who": [
+            "Emi",
+            "Costin"
+          ],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a13",
+          "time": "~17:30",
+          "title": "Înapoi la cazare",
+          "desc": "Elizabeth line până la Whitechapel sau Liverpool Street, apoi pe jos.",
+          "place": "caz",
+          "icon": "house",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a14",
+          "time": "Seara",
+          "title": "Sky Garden",
+          "desc": "Ora de stabilit. De la cazare ~15 min pe jos.",
+          "place": "sky",
+          "icon": "sky",
+          "who": [],
+          "evening": true,
+          "booking": "",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "id": "d31",
+      "date": "2026-12-31",
+      "label": "Joi 31",
+      "note": "Turul turului: clădiri și Revelion. Ghid: Costin („Sigur e pe aici”).",
+      "status": "set",
+      "items": [
+        {
+          "id": "a15",
+          "time": "10:00",
+          "title": "Buckingham Palace",
+          "desc": "Joi nu e schimbarea gărzii (luni, miercuri, vineri).",
+          "place": "buck",
+          "icon": "palace",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a16",
+          "time": "",
+          "title": "St James's Park",
+          "desc": "Traversăm parcul pe lângă lac.",
+          "place": "sjp",
+          "icon": "lake",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a17",
+          "time": "",
+          "title": "Trafalgar Square",
+          "desc": "Coloana lui Nelson și leii.",
+          "place": "traf",
+          "icon": "column",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a18",
+          "time": "12:00",
+          "title": "Big Ben și Parlamentul",
+          "desc": "Westminster Bridge se închide de la 14:00 pentru Revelion.",
+          "place": "bb",
+          "icon": "bigben",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a19",
+          "time": "13:00",
+          "title": "Canary Wharf",
+          "desc": "Direct cu Jubilee line de la Westminster, ~15 min.",
+          "place": "cw",
+          "icon": "towers",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a20",
+          "time": "18:00",
+          "title": "Înapoi la cazare",
+          "desc": "„Gata în 5 minute.” Plecăm spre artificii pe la 19:15–19:30.",
+          "place": "caz",
+          "icon": "house",
+          "who": [],
+          "evening": true,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a21",
+          "time": "20:00–22:30",
+          "title": "Artificiile de Revelion",
+          "desc": "Intrare între 20:00 și 22:30. După miezul nopții, ne îndepărtăm câteva stații de zonă înainte de metrou.",
+          "place": "fw",
+          "icon": "fireworks",
+          "who": [],
+          "evening": true,
+          "booking": "Bilete artificii",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "date": "2027-01-01",
+      "label": "Vineri 1",
+      "note": "Zombie în Londra: Anul Nou. Transportul merge cu program redus.",
+      "status": "set",
+      "items": [
+        {
+          "id": "a22",
+          "time": "11:30",
+          "title": "Covent Garden",
+          "desc": "Parada de Anul Nou pornește pe la 13:00, foarte aproape (Piccadilly–Trafalgar).",
+          "place": "cg",
+          "icon": "market",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a23",
+          "time": "14:30",
+          "title": "British Museum",
+          "desc": "„Costin, căutat printre exponate.” Great Court. Verificați programul de 1 ianuarie.",
+          "place": "bm",
+          "icon": "bm",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a24",
+          "time": "17:00",
+          "title": "Soho și Regent Street",
+          "desc": "Luminile de sărbători.",
+          "place": "regent",
+          "icon": "regent",
+          "who": [],
+          "evening": true,
+          "booking": "",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "date": "2027-01-02",
+      "label": "Sâmbătă 2",
+      "note": "Ultima tură.",
+      "status": "set",
+      "items": [
+        {
+          "id": "a25",
+          "time": "",
+          "title": "Notting Hill",
+          "desc": "Diana și Andra, ședință foto.",
+          "place": "nh",
+          "icon": "camera",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a26",
+          "time": "",
+          "title": "Portobello și magazinul de ceasuri",
+          "desc": "Emi tot întârzie.",
+          "place": "pb",
+          "icon": "clock",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a27",
+          "time": "~17:00",
+          "title": "Plecare spre Luton",
+          "desc": "Zborul e la 20:30.",
+          "place": null,
+          "icon": "train",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a28",
+          "time": "20:30",
+          "title": "Zborul de întoarcere",
+          "desc": "De pe Luton.",
+          "place": "luton",
+          "icon": "plane",
+          "who": [],
+          "evening": true,
+          "booking": "",
+          "link": ""
+        }
+      ]
+    }
+  ],
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "ETA aprobat pentru fiecare",
+      "done": false
+    },
+    {
+      "id": "c2",
+      "text": "Bilete Winter Wonderland (intrare 19–20)",
+      "done": false
+    },
+    {
+      "id": "c3",
+      "text": "Rezervare Sky Garden (ora?)",
+      "done": false
+    },
+    {
+      "id": "c4",
+      "text": "Unde lăsăm bagajele pe 29",
+      "done": false
+    }
+  ],
+  "expenses": []
+}
