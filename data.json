@@ -326,24 +326,24 @@
       "status": "set",
       "items": [
         {
-          "id": "a18",
-          "time": "12:00",
-          "title": "Big Ben și Parlamentul",
-          "desc": "Westminster Bridge se închide de la 14:00 pentru Revelion.",
-          "place": "bb",
-          "icon": "bigben",
-          "who": [],
-          "evening": false,
-          "booking": "",
-          "link": ""
-        },
-        {
           "id": "a15",
           "time": "10:00",
           "title": "Buckingham Palace",
           "desc": "Joi nu e schimbarea gărzii (luni, miercuri, vineri).",
           "place": "buck",
           "icon": "palace",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a18",
+          "time": "12:00",
+          "title": "Big Ben și Parlamentul",
+          "desc": "Westminster Bridge se închide de la 14:00 pentru Revelion.",
+          "place": "bb",
+          "icon": "bigben",
           "who": [],
           "evening": false,
           "booking": "",
