@@ -338,30 +338,6 @@
           "link": ""
         },
         {
-          "id": "a16",
-          "time": "",
-          "title": "St James's Park",
-          "desc": "Traversăm parcul pe lângă lac.",
-          "place": "sjp",
-          "icon": "lake",
-          "who": [],
-          "evening": false,
-          "booking": "",
-          "link": ""
-        },
-        {
-          "id": "a17",
-          "time": "",
-          "title": "Trafalgar Square",
-          "desc": "Coloana lui Nelson și leii.",
-          "place": "traf",
-          "icon": "column",
-          "who": [],
-          "evening": false,
-          "booking": "",
-          "link": ""
-        },
-        {
           "id": "a18",
           "time": "12:00",
           "title": "Big Ben și Parlamentul",
@@ -407,6 +383,30 @@
           "who": [],
           "evening": true,
           "booking": "Bilete artificii",
+          "link": ""
+        },
+        {
+          "id": "a16",
+          "time": "",
+          "title": "St James's Park",
+          "desc": "Traversăm parcul pe lângă lac.",
+          "place": "sjp",
+          "icon": "lake",
+          "who": [],
+          "evening": false,
+          "booking": "",
+          "link": ""
+        },
+        {
+          "id": "a17",
+          "time": "",
+          "title": "Trafalgar Square",
+          "desc": "Coloana lui Nelson și leii.",
+          "place": "traf",
+          "icon": "column",
+          "who": [],
+          "evening": false,
+          "booking": "",
           "link": ""
         }
       ]
